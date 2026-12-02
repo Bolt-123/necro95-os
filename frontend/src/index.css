@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  image-rendering: pixelated;
+}
+
+/* Windows 95 beveled border styles */
+.win95-border {
+  border-style: solid;
+  border-width: 2px;
+  border-top-color: #dfdfdf;
+  border-left-color: #dfdfdf;
+  border-right-color: #000000;
+  border-bottom-color: #000000;
+}
+
+.win95-border-inset {
+  border-style: solid;
+  border-width: 2px;
+  border-top-color: #000000;
+  border-left-color: #000000;
+  border-right-color: #dfdfdf;
+  border-bottom-color: #dfdfdf;
+}
+
+.win95-button {
+  @apply win95-border bg-win95-gray px-4 py-1 text-black cursor-pointer select-none;
+}
+
+.win95-button:active {
+  @apply win95-border-inset;
+}
+
+.win95-window {
+  @apply win95-border bg-win95-gray;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.win95-title-bar {
+  @apply bg-win95-title text-win95-title-text px-1 py-1 font-bold text-sm flex items-center justify-between;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}

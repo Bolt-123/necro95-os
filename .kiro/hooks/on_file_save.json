@@ -1,0 +1,39 @@
+{
+  "name": "Auto TypeCheck & Test on Save",
+  "description": "Automatically runs TypeScript type checking and property-based tests when frontend files are saved",
+  "trigger": "file_save",
+  "filters": {
+    "paths": [
+      "frontend/src/**/*.tsx",
+      "frontend/src/**/*.ts",
+      "backend/**/*.py"
+    ]
+  },
+  "actions": [
+    {
+      "type": "command",
+      "condition": "frontend/src/**",
+      "command": "cd frontend && npx tsc --noEmit",
+      "description": "Type check TypeScript files",
+      "on_error": "notify"
+    },
+    {
+      "type": "command",
+      "condition": "frontend/src/**",
+      "command": "cd frontend && npm test -- --run",
+      "description": "Run frontend property-based tests",
+      "on_error": "notify"
+    },
+    {
+      "type": "command",
+      "condition": "backend/**/*.py",
+      "command": "cd backend && python -m pytest tests/ -v",
+      "description": "Run backend property-based tests",
+      "on_error": "notify"
+    }
+  ],
+  "notifications": {
+    "on_success": "✅ Type checks and tests passed",
+    "on_error": "❌ Type checks or tests failed - check output"
+  }
+}
